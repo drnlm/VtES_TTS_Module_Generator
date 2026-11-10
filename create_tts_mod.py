@@ -218,7 +218,7 @@ def create_tts_bag(krcg_json_cards: list[dict], bag_name: str,
         bag['Nickname'] = f'Cards: {bag_name} (Library)'
         bag['ColorDiffuse'] = LIB_COLOR
     for card in krcg_json_cards:
-        if selection(card['name']):
+        if selection(card['printed_name']):
             if is_crypt(card) == crypt:
                 tts_card = create_tts_json_card(card)
                 bag['ContainedObjects'].append(tts_card)
