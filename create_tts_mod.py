@@ -177,15 +177,18 @@ def create_tts_json_card(krcg_json_card: dict) -> dict:
     # For vampires, we want the name that starts with the printed name, but
     # has the group info, while for library cards we just stick to the
     # printed name
+    final_name = ""
     if krcg_json_card['kind'] == 'Crypt':
         for name_section in krcg_json_card['name_variants']:
             cand = name_section['name']
-            if ' (G' not in cand:
+            if ' (G' not in cand and ' (Any)' not in cand:
                 continue
             if cand.startswith(printed_name):
                 final_name = cand
     else:
         final_name = printed_name
+    if not final_name:
+        print(f"Print didn't find final name for {krcg_json_card['printed_name']}")
     tts_card['Nickname'] = final_name
     tts_card['CardID'] = f"{krcg_json_card['id']}00"
     dCustomDeck = {
