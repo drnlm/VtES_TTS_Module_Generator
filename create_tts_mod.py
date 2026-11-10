@@ -172,7 +172,21 @@ def load_local_file(filename: str) -> dict:
 
 def create_tts_json_card(krcg_json_card: dict) -> dict:
     tts_card = copy.deepcopy(CARD_TEMPLATE)
-    tts_card['Nickname'] = krcg_json_card['name']
+    printed_name = krcg_json_card['printed_name']
+    # This is a bit of an awkward hack for the v5 json changes
+    # For vampires, we want the name that starts with the printed name, but
+    # has the group info, while for library cards we just stick to the
+    # printed name
+    if krcg_json_card['kind'] == 'Crypt':
+        for name_section in krcg_json_card['name_variants']:
+            cand = name_section['name']
+            if ' (G' not in cand:
+                continue
+            if cand.startswith(printed_name):
+                final_name = cand
+    else:
+        final_name = printed_name
+    tts_card['Nickname'] = final_name
     tts_card['CardID'] = f"{krcg_json_card['id']}00"
     dCustomDeck = {
          "FaceURL": krcg_json_card['url'],
